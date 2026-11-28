@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Artefacto educativo del proyecto Gestos, carga mental y memoria." />
+  <title>Gestos, carga mental y memoria</title>
+  <style>
+    :root{
+      --bg:#f4f1eb;--surface:#fffdf9;--ink:#17201f;--muted:#60706d;
+      --accent:#176b63;--accent2:#d36b38;--soft:#dcece8;--line:#d6dedb;
+      --warn:#fff3dd;--warnline:#e6a23c;--shadow:0 18px 55px rgba(24,43,39,.10);
+      --radius:22px;--max:1180px;
+    }
+    [data-theme="dark"]{--bg:#101716;--surface:#17211f;--ink:#f2f5f2;--muted:#afbfbb;--accent:#69c9bb;--accent2:#ff9a67;--soft:#203b37;--line:#30433f;--warn:#302512;--warnline:#f2b24c;--shadow:0 18px 55px rgba(0,0,0,.26)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit} button,a{outline-offset:4px} strong{font-weight:750}
+    .progress{position:fixed;z-index:100;left:0;top:0;width:100%;height:4px;background:transparent}.progress>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .topbar{position:sticky;top:0;z-index:90;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:var(--max);margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:800;letter-spacing:-.03em}.brand span{color:var(--accent)}
+    .top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;cursor:pointer;font-weight:700}
+    .hero{max-width:var(--max);margin:0 auto;padding:86px 24px 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;font-weight:850;color:var(--accent)}
+    .eyebrow:before{content:"";width:28px;height:2px;background:currentColor}
+    h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.91;letter-spacing:-.07em;margin:24px 0 25px;max-width:900px}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .lead{font-size:clamp(1.1rem,2vw,1.42rem);max-width:790px;color:var(--muted);margin:0}
+    .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .hero-card h2{margin:0 0 16px;font-size:1.15rem}.question{font-size:1.55rem;line-height:1.25;font-weight:800;letter-spacing:-.03em;margin:0;color:var(--accent)}
+    .stats{max-width:var(--max);margin:auto;padding:0 24px 68px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}.stat b{display:block;font-size:2rem;line-height:1;color:var(--accent)}.stat span{font-size:.84rem;color:var(--muted)}
+    .index{max-width:var(--max);margin:0 auto 54px;padding:0 24px}.index-box{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:28px}.index h2{margin:0 0 18px;font-size:1rem;text-transform:uppercase;letter-spacing:.12em}
+    .nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.nav-grid a{text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:13px;padding:12px 14px;font-weight:700;font-size:.92rem;transition:.2s}.nav-grid a:hover{background:var(--accent);color:white;transform:translateY(-2px)}
+    main{max-width:var(--max);margin:auto;padding:0 24px}.section{padding:80px 0;border-top:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:95px 1fr;gap:22px;margin-bottom:32px}.num{font-size:1rem;color:var(--accent);font-weight:900;letter-spacing:.12em}.section h2{font-size:clamp(2.1rem,5vw,4.35rem);line-height:1;letter-spacing:-.055em;margin:0}.section-intro{font-size:1.22rem;color:var(--muted);max-width:820px;margin:20px 0 0}
+    .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}.panel h3{margin-top:0;font-size:1.24rem}.panel p:last-child{margin-bottom:0}
+    .spotlight{grid-column:1/-1;background:var(--soft);border:0}.big-quote{font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin:0}
+    .pilot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:12px;align-items:stretch}.pilot .label,.metric{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:20px}.pilot .label{display:flex;flex-direction:column;justify-content:center}.metric b{font-size:1.8rem;display:block;color:var(--accent)}.metric small{color:var(--muted)}
+    .objectives{counter-reset:obj;display:grid;gap:12px;margin:0;padding:0;list-style:none}.objectives li{counter-increment:obj;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:20px 20px 20px 68px;position:relative}.objectives li:before{content:counter(obj);position:absolute;left:20px;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-weight:900}
+    .method-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:.88rem}.step b{display:block;color:var(--accent);margin-bottom:7px}.step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:42%;z-index:2;background:var(--bg);color:var(--accent);font-weight:900;padding:2px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)} table{width:100%;border-collapse:collapse;min-width:760px} th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em} tr:last-child td{border-bottom:0}
+    .download-zone{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#102d2a));color:white;border-radius:28px;padding:clamp(28px,5vw,52px);box-shadow:var(--shadow);position:relative;overflow:hidden}.download-zone:after{content:"↓";position:absolute;right:28px;top:-35px;font-size:12rem;opacity:.08;font-weight:900}.download-zone h2{font-size:clamp(2rem,4vw,3.8rem);margin:0 0 12px;max-width:830px}.download-zone>p{font-size:1.12rem;max-width:790px;color:#dcf4ef}
+    .warning{background:var(--warn);color:#4b3312;border-left:5px solid var(--warnline);border-radius:14px;padding:16px 18px;margin:23px 0;font-weight:750}
+    .downloads{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1}.download-card{background:white;color:#17201f;border-radius:18px;padding:24px;text-decoration:none;transition:.2s;display:flex;gap:16px;align-items:center}.download-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(0,0,0,.18)}.download-card .ico{width:48px;height:48px;border-radius:14px;background:#dcece8;color:#176b63;display:grid;place-items:center;font-size:1.5rem;font-weight:900;flex:none}.download-card b{display:block;font-size:1.1rem}.download-card span{color:#60706d;font-size:.9rem}
+    .checkline{margin-top:18px;display:flex;align-items:flex-start;gap:10px;font-size:.93rem}.checkline input{width:20px;height:20px;accent-color:var(--accent2);margin-top:2px}
+    details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:10px} summary{cursor:pointer;font-weight:800;color:var(--accent)}
+    footer{max-width:var(--max);margin:50px auto 0;padding:28px 24px 50px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:.65s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:850px){.hero,.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.nav-grid{grid-template-columns:1fr 1fr}.pilot{grid-template-columns:1fr 1fr}.method-flow{grid-template-columns:1fr}.step:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-16px}.downloads{grid-template-columns:1fr}.section-head{grid-template-columns:1fr}.hero{padding-top:55px}}
+    @media(max-width:520px){.stats,.nav-grid,.pilot{grid-template-columns:1fr}h1{font-size:3.3rem}.topbar-inner{padding:10px 16px}.hero,main,.stats,.index{padding-left:16px;padding-right:16px}.brand{font-size:.88rem}.section{padding:58px 0}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Gestos · carga mental · <span>memoria</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="indexBtn" aria-label="Ir al índice">Índice</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Proyecto de investigación · 2026</span>
+      <h1>Gestos, carga mental y <em>memoria</em></h1>
+      <p class="lead">Cómo las manos participan en recordar. Un estudio sobre el papel del cuerpo, y en particular de los gestos, durante la recuperación de información en la memoria verbal.</p>
+    </div>
+    <aside class="hero-card reveal">
+      <h2>Pregunta que orienta el proyecto</h2>
+      <p class="question">¿Qué pasa cuando les quitamos las manos a las personas en el momento de recordar?</p>
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Datos clave del diseño">
+    <div class="stat"><b>4</b><span>participantes adultos</span></div>
+    <div class="stat"><b>4 × 2</b><span>diseño intra-sujeto</span></div>
+    <div class="stat"><b>2</b><span>condiciones de gestos</span></div>
+    <div class="stat"><b>Mixto</b><span>enfoque convergente</span></div>
+  </section>
+
+  <nav class="index" id="indice" aria-label="Índice del proyecto">
+    <div class="index-box">
+      <h2>Recorrido</h2>
+      <div class="nav-grid">
+        <a href="#porque">01 · ¿Por qué?</a><a href="#problema">02 · Problema</a>
+        <a href="#justificacion">03 · Justificación</a><a href="#objetivos">04 · Objetivos</a>
+        <a href="#metodo">05 · Método</a><a href="#recursos">06 · Recursos</a>
+        <a href="#referencia">07 · Referencia</a><a href="#bibliografia">08 · Bibliografía</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section" id="porque">
+      <div class="section-head"><div class="num">01</div><div><h2>¿Por qué este proyecto?</h2><p class="section-intro">Recordar no es reproducir una copia intacta. Es reconstruir una experiencia con los recursos cognitivos y corporales disponibles.</p></div></div>
+      <div class="content-grid">
+        <article class="panel reveal"><h3>La memoria reconstruye</h3><p>La memoria humana no funciona como una cámara. Cada vez que recordamos, reorganizamos información, claves y experiencias previas para producir una respuesta.</p></article>
+        <article class="panel reveal"><h3>Las manos también piensan</h3><p>Los gestos no son un adorno del habla. Pueden acompañar el pensamiento, organizar lo que queremos decir y aliviar parte de la demanda sobre la memoria de trabajo.</p></article>
+        <article class="panel spotlight reveal"><p class="big-quote">Si el gesto funciona como apoyo cognitivo durante la recuperación, impedirlo podría reducir el recuerdo y elevar la carga mental.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="problema">
+      <div class="section-head"><div class="num">02</div><div><h2>El problema</h2><p class="section-intro">La evidencia se ha concentrado en la codificación. Este proyecto desplaza la mirada hacia el momento en que la persona intenta recuperar lo leído.</p></div></div>
+      <div class="panel reveal">
+        <p>La mayoría de los estudios sobre gestos y memoria se han enfocado en la <strong>fase de aprendizaje o codificación</strong> (Cook et al., 2010; Sweller et al., 2024). Son menos los trabajos que aíslan el papel de los gestos durante la <strong>recuperación</strong>.</p>
+        <p>En un estudio piloto con seis participantes, Valderrama et al. (2026) observaron más unidades recordadas cuando las personas podían gesticular libremente. Sin embargo, la muestra fue pequeña y el diseño entre sujetos no permitió controlar de manera suficiente la variabilidad individual.</p>
+      </div>
+      <div class="pilot reveal" style="margin-top:14px">
+        <div class="label"><strong>Hallazgo piloto</strong><span>Valderrama et al. (2026)</span></div>
+        <div class="metric"><b>12.33 vs. 8.00</b><small>unidades recordadas</small></div>
+        <div class="metric"><b>g = 1.60</b><small>tamaño del efecto</small></div>
+        <div class="metric"><b>n = 6</b><small>diseño entre sujetos</small></div>
+      </div>
+      <div class="panel spotlight reveal" style="margin-top:14px"><p><strong>Vacío de investigación.</strong> Falta aislar sistemáticamente el efecto de restringir los gestos durante la recuperación y examinar si esa restricción aumenta la carga mental percibida.</p></div>
+    </section>
+
+    <section class="section" id="justificacion">
+      <div class="section-head"><div class="num">03</div><div><h2>Justificación</h2><p class="section-intro">La cognición encarnada propone que el cuerpo participa activamente en los procesos de pensamiento y memoria.</p></div></div>
+      <div class="content-grid">
+        <article class="panel reveal"><h3>Aporte conceptual</h3><p>El estudio examina si los gestos operan como un <strong>andamio multimodal</strong> durante el recuerdo. La restricción gestual permitiría observar qué cambia cuando ese apoyo corporal deja de estar disponible.</p></article>
+        <article class="panel reveal"><h3>Relevancia educativa</h3><p>En muchas evaluaciones, el estudiante recupera información mientras mantiene las manos ocupadas o inmóviles. Si esa condición afecta el recuerdo, podría existir una <strong>barrera inadvertida</strong> en la demostración del aprendizaje.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="objetivos">
+      <div class="section-head"><div class="num">04</div><div><h2>Objetivos</h2><p class="section-intro"><strong>Objetivo general:</strong> Analizar el efecto de las condiciones con gestos y sin gestos durante la fase de recuerdo sobre la memoria y la carga mental percibida en adultos que leen textos escritos.</p></div></div>
+      <ol class="objectives reveal">
+        <li>Comparar la proporción de recuerdo entre la condición con gestos (CG) y la condición sin gestos (SG).</li>
+        <li>Comparar la carga mental percibida, medida con la escala Paas, entre CG y SG.</li>
+        <li>Explorar las estrategias cognitivas y la experiencia subjetiva de los participantes mediante preguntas abiertas.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="metodo">
+      <div class="section-head"><div class="num">05</div><div><h2>Método</h2><p class="section-intro">Diseño mixto convergente, con predominio cuantitativo y un esquema factorial intra-sujeto 4 × 2.</p></div></div>
+      <div class="content-grid">
+        <article class="panel reveal"><h3>Diseño</h3><p>Cuatro textos experimentales cruzados con dos condiciones de gestos, más un texto de práctica en condición neutra. Participan <strong>4 adultos</strong>. El orden se contrabalancea mediante un <strong>Latin Square 4 × 4 modificado</strong>.</p></article>
+        <article class="panel reveal"><h3>Análisis previsto</h3><p>ANOVA de dos vías intra-sujeto (Texto × Gestos), con tamaño del efecto <strong>η²p</strong>. Las respuestas abiertas se examinan mediante categorización temática inductiva y se integran con los datos cuantitativos en la discusión.</p></article>
+      </div>
+      <div class="method-flow reveal" aria-label="Secuencia del procedimiento">
+        <div class="step"><b>1 · Lectura</b>El participante lee un texto sin restricciones.</div>
+        <div class="step"><b>2 · Retiro</b>Se retira el texto antes de iniciar el recuerdo.</div>
+        <div class="step"><b>3 · Condición</b>Se asigna CG o SG según el contrabalanceo.</div>
+        <div class="step"><b>4 · Recuerdo</b>Escribe todo lo que logra recuperar.</div>
+        <div class="step"><b>5 · Medición</b>Responde Paas, preguntas abiertas y realiza la pausa.</div>
+      </div>
+      <div class="table-wrap reveal" style="margin-top:22px">
+        <table>
+          <thead><tr><th>Variable</th><th>Tipo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Texto</strong></td><td>Independiente intra-sujeto</td><td>4 niveles: T1 narrativo, T2 expositivo, T3 procedural y T4 narrativo.</td></tr>
+            <tr><td><strong>Condición de gestos</strong></td><td>Independiente intra-sujeto</td><td>CG: gestos libres; SG: manos inmóviles durante el recuerdo.</td></tr>
+            <tr><td><strong>Memoria</strong></td><td>Dependiente cuantitativa</td><td>Proporción de unidades correctas sobre el total de cada texto.</td></tr>
+            <tr><td><strong>Carga mental</strong></td><td>Dependiente cuantitativa</td><td>Puntuación en escala Paas de 1 a 9.</td></tr>
+            <tr><td><strong>Estrategias cognitivas</strong></td><td>Dependiente cualitativa</td><td>Respuestas sobre experiencia subjetiva y estrategias empleadas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <div class="download-zone reveal">
+        <span class="eyebrow" style="color:#fff">06 · Recursos para el análisis</span>
+        <h2>Descarga obligatoria para el análisis cuantitativo</h2>
+        <p>Antes de comenzar, guarda localmente los dos archivos. La plantilla organiza los datos y el cuaderno ejecuta el procesamiento cuantitativo. <strong>Se necesitan ambos.</strong></p>
+        <div class="warning">Importante: abrir los enlaces no sustituye la descarga. Descarga los dos archivos y conserva sus nombres originales para evitar errores de carga o rutas en el cuaderno.</div>
+        <div class="downloads">
+          <a class="download-card" href="https://app.box.com/s/qh1f3zjiubsyo6ubnq36z556uwp80qej" target="_blank" rel="noopener noreferrer">
+            <span class="ico">1</span><span><b>Plantilla de análisis</b><span>Descargar archivo para registrar y estructurar los datos.</span></span>
+          </a>
+          <a class="download-card" href="https://app.box.com/s/os07th3wq048jkd18crq4ekh5z7tysd4" target="_blank" rel="noopener noreferrer">
+            <span class="ico">2</span><span><b>Cuaderno Colab</b><span>Descargar archivo para ejecutar el análisis cuantitativo.</span></span>
+          </a>
+        </div>
+        <label class="checkline"><input type="checkbox" id="readyCheck" /><span>Confirmo que descargué <strong>la plantilla de análisis y el cuaderno Colab</strong> antes de iniciar.</span></label>
+      </div>
+      <details><summary>Secuencia recomendada de trabajo</summary><ol><li>Descargar los dos archivos desde los botones anteriores.</li><li>Diligenciar la plantilla sin cambiar los encabezados de las variables.</li><li>Abrir el cuaderno en Google Colab y cargar la plantilla completada.</li><li>Ejecutar las celdas en orden y revisar mensajes de error antes de interpretar resultados.</li><li>Guardar una copia de las salidas y registrar las decisiones de análisis.</li></ol></details>
+    </section>
+
+    <section class="section" id="referencia">
+      <div class="section-head"><div class="num">07</div><div><h2>Referencia principal</h2><p class="section-intro">El estudio piloto funciona como antecedente inmediato y justifica el cambio hacia un diseño intra-sujeto.</p></div></div>
+      <div class="panel reveal"><p><strong>Valderrama et al. (2026).</strong> Estudio piloto sobre gestos durante el recuerdo narrativo, con seis participantes y diseño entre sujetos. Complete aquí los datos editoriales definitivos cuando el documento esté disponible para citación.</p></div>
+    </section>
+
+    <section class="section" id="bibliografia">
+      <div class="section-head"><div class="num">08</div><div><h2>Bibliografía recomendada</h2><p class="section-intro">Referencias de base mencionadas en el planteamiento. Los datos se presentan de forma provisional y deben cotejarse con las fuentes originales antes de una entrega académica.</p></div></div>
+      <div class="panel reveal">
+        <p><strong>Cook et al. (2010).</strong> Trabajo sobre gestos, aprendizaje y memoria.</p>
+        <p><strong>Sweller et al. (2024).</strong> Aportes recientes vinculados con carga cognitiva y aprendizaje.</p>
+        <p><strong>Valderrama et al. (2026).</strong> Estudio piloto sobre gestos durante la recuperación de información.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span><strong>Juan Carlos Valderrama Cárdenas</strong> · Curso Pensamiento y Lenguaje</span><span>Proyecto de investigación · 2026</span></footer>
+
+  <script>
+    const root=document.documentElement, themeBtn=document.getElementById('themeBtn');
+    const saved=localStorage.getItem('gestos-theme'); if(saved) root.dataset.theme=saved;
+    themeBtn.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;localStorage.setItem('gestos-theme',next)});
+    document.getElementById('indexBtn').addEventListener('click',()=>document.getElementById('indice').scrollIntoView({behavior:'smooth'}));
+    const bar=document.getElementById('progressBar');
+    const update=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h?scrollY/h*100:0)+'%'};addEventListener('scroll',update,{passive:true});update();
+    const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.getElementById('readyCheck').addEventListener('change',e=>{localStorage.setItem('recursos-descargados',e.target.checked?'1':'0')});
+    document.getElementById('readyCheck').checked=localStorage.getItem('recursos-descargados')==='1';
+  </script>
+</body>
+</html>
